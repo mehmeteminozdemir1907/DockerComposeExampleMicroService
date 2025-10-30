@@ -1,0 +1,21 @@
+services:
+  sqlserver:
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=1234
+    volumes:
+      - sqlserver_volume:/var/opt/mssql
+    ports:
+      - "1433:1433"
+  dockercomposeexample.api1:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "8080"
+     # - "5100-5200:8080"
+  dockercomposeexample.api2:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "8080"
+      #- "5000-5100:8080"

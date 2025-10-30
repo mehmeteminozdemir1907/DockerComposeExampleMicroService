@@ -1,0 +1,15 @@
+services:
+  sqlserver:
+    image: "mcr.microsoft.com/mssql/server:2022-latest"
+  dockercomposeexample.api1:
+    image: dockercomposeexampleapi1-image
+    build:
+      context: .
+      dockerfile: DockerComposeExample.API1/Dockerfile  
+  dockercomposeexample.api2:
+    image: dockercomposeexampleapi2-image
+    build:
+      context: .
+      dockerfile: DockerComposeExample.API2/Dockerfile
+volumes:
+  sqlserver_volume:
